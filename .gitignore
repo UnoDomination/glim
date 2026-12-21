@@ -1,0 +1,8 @@
+node_modules/
+dist/
+__pycache__/
+*.pt
+*.log
+.DS_Store
+media/
+art/old-shots/

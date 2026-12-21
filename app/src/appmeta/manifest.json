@@ -1,0 +1,10 @@
+{
+  "format_version": 1,
+  "id": "io.github.unodomination.glim",
+  "name": "Glim",
+  "version": "1.0.0",
+  "api_version": "27.14.0",
+  "description": "A desk pet with a tiny language model inside, and 26 things to do. Talk, focus, plan, play.",
+  "author": "UnoDomination",
+  "heap_size_kib": 512
+}

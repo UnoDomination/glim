@@ -1,0 +1,2 @@
+// Made by voice/train.py: what it can be asked about, by age.
+export default [["coffee", "tired", "stuck", "focus", "food", "sleep", "monday", "friends", "bugs", "ideas", "happy", "space", "water", "breathe", "music", "habits"], ["stressed", "bored", "meetings", "code", "walk", "weekend", "money", "love", "rain", "ai", "deadline", "home", "birthday", "books", "games", "phone"], ["sad", "nervous", "lazy", "friday", "boss", "tests", "deploys", "email", "exercise", "pets", "time", "future", "plants", "travel", "winning", "change"]];

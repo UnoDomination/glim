@@ -1,0 +1,118 @@
+[
+ {
+  "ctl": [
+   "<dev>",
+   "<bugs>"
+  ],
+  "greedy": "<dev> <bugs> a bug is a tiny guest who lives in line nine . it comes back on friday .",
+  "top": [
+   [
+    "a",
+    13.003
+   ],
+   [
+    "i",
+    12.045
+   ],
+   [
+    "did",
+    11.884
+   ],
+   [
+    "some",
+    11.335
+   ],
+   [
+    "my",
+    11.313
+   ]
+  ]
+ },
+ {
+  "ctl": [
+   "<sweet>",
+   "<tired>"
+  ],
+  "greedy": "<sweet> <tired> being tired is what happens after a long good try . so close your eyes for five minutes .",
+  "top": [
+   [
+    "being",
+    12.644
+   ],
+   [
+    "i",
+    12.11
+   ],
+   [
+    "you",
+    11.679
+   ],
+   [
+    "some",
+    11.109
+   ],
+   [
+    "good",
+    10.948
+   ]
+  ]
+ },
+ {
+  "ctl": [
+   "<sassy>",
+   "<coffee>"
+  ],
+  "greedy": "<sassy> <coffee> coffee is a warm hug for your hands . so drink water with it .",
+  "top": [
+   [
+    "coffee",
+    13.288
+   ],
+   [
+    "i",
+    12.279
+   ],
+   [
+    "some",
+    11.781
+   ],
+   [
+    "if",
+    11.694
+   ],
+   [
+    "did",
+    11.386
+   ]
+  ]
+ },
+ {
+  "ctl": [
+   "<dev>",
+   "<hello>"
+  ],
+  "greedy": "<dev> <hello> hello world . and hello you .",
+  "top": [
+   [
+    "hello",
+    16.315
+   ],
+   [
+    "you",
+    16.008
+   ],
+   [
+    "hi",
+    15.643
+   ],
+   [
+    "oh",
+    14.633
+   ],
+   [
+    "okay",
+    10.597
+   ]
+  ]
+ }
+]

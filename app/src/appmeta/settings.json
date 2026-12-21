@@ -1,0 +1,328 @@
+{
+  "format_version": 1,
+  "version": 1,
+  "fields": {
+    "name": {
+      "type": "string",
+      "label": "Name",
+      "description": "What your pet is called. Up to 10 letters.",
+      "default": "Glim"
+    },
+    "color": {
+      "type": "enum",
+      "label": "Color",
+      "description": "The color it glows in.",
+      "default": "aqua",
+      "options": [
+        {
+          "value": "coral",
+          "label": "Coral"
+        },
+        {
+          "value": "aqua",
+          "label": "Aqua"
+        },
+        {
+          "value": "gold",
+          "label": "Gold"
+        }
+      ]
+    },
+    "background": {
+      "type": "enum",
+      "label": "Background",
+      "description": "Where it lives. You can also choose it on the bar: menu, Glim, Background.",
+      "default": "space",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Time of day"
+        },
+        {
+          "value": "forest",
+          "label": "Forest"
+        },
+        {
+          "value": "meadow",
+          "label": "Meadow"
+        },
+        {
+          "value": "ocean",
+          "label": "Ocean"
+        },
+        {
+          "value": "space",
+          "label": "Space"
+        },
+        {
+          "value": "city",
+          "label": "City night"
+        },
+        {
+          "value": "rain",
+          "label": "Rain"
+        },
+        {
+          "value": "snow",
+          "label": "Snow"
+        },
+        {
+          "value": "sakura",
+          "label": "Sakura"
+        },
+        {
+          "value": "code",
+          "label": "Green code"
+        },
+        {
+          "value": "pastel",
+          "label": "Pastel"
+        },
+        {
+          "value": "black",
+          "label": "Black"
+        },
+        {
+          "value": "dawn",
+          "label": "Dawn"
+        },
+        {
+          "value": "day",
+          "label": "Day"
+        },
+        {
+          "value": "dusk",
+          "label": "Dusk"
+        },
+        {
+          "value": "night",
+          "label": "Night"
+        }
+      ]
+    },
+    "brightness": {
+      "type": "enum",
+      "label": "Background light",
+      "description": "Darker is easier on the eyes at night.",
+      "default": "normal",
+      "options": [
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "darker",
+          "label": "Darker"
+        },
+        {
+          "value": "lighter",
+          "label": "Lighter"
+        }
+      ]
+    },
+    "personality": {
+      "type": "enum",
+      "label": "Personality",
+      "description": "How it talks.",
+      "default": "dev",
+      "options": [
+        {
+          "value": "sweet",
+          "label": "Sweet"
+        },
+        {
+          "value": "sassy",
+          "label": "Sassy"
+        },
+        {
+          "value": "dev",
+          "label": "Developer"
+        }
+      ]
+    },
+    "chatty": {
+      "type": "enum",
+      "label": "How lively",
+      "description": "How often it does something by itself.",
+      "default": "normal",
+      "options": [
+        {
+          "value": "calm",
+          "label": "Calm"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "lively",
+          "label": "Lively"
+        }
+      ]
+    },
+    "clock": {
+      "type": "boolean",
+      "label": "Show the time",
+      "description": "A small clock beside your pet.",
+      "default": true
+    },
+    "sound": {
+      "type": "boolean",
+      "label": "Sounds",
+      "description": "Little sounds when it plays and talks.",
+      "default": true
+    },
+    "city": {
+      "type": "string",
+      "label": "City for the weather",
+      "description": "Out the door: only this name is sent, to open-meteo.com. Empty: no weather.",
+      "default": ""
+    },
+    "leave_at": {
+      "type": "string",
+      "label": "When you leave",
+      "description": "Out the door: a time like 8:30. Empty: no reminder.",
+      "default": ""
+    },
+    "weekdays": {
+      "type": "boolean",
+      "label": "Weekdays only",
+      "description": "For the reminder to leave and the alarm.",
+      "default": true
+    },
+    "watch_what": {
+      "type": "enum",
+      "label": "Watch: what",
+      "description": "A ready one, or your own link below.",
+      "default": "own",
+      "options": [
+        {
+          "value": "own",
+          "label": "My own link"
+        },
+        {
+          "value": "bitcoin",
+          "label": "Bitcoin"
+        },
+        {
+          "value": "ethereum",
+          "label": "Ethereum"
+        },
+        {
+          "value": "euro",
+          "label": "Euro in dollars"
+        },
+        {
+          "value": "pound",
+          "label": "Pound in dollars"
+        }
+      ]
+    },
+    "watch_name": {
+      "type": "string",
+      "label": "Watch: name",
+      "description": "What the number is, in a word.",
+      "default": ""
+    },
+    "watch_url": {
+      "type": "string",
+      "label": "Watch: link",
+      "description": "A link that answers with JSON. Empty: off.",
+      "default": ""
+    },
+    "watch_path": {
+      "type": "string",
+      "label": "Watch: where in it",
+      "description": "The way to the number, with dots, like data.0.price",
+      "default": ""
+    },
+    "watch_every": {
+      "type": "integer",
+      "label": "Watch: every, seconds",
+      "description": "How often to look.",
+      "default": 120,
+      "min": 10,
+      "max": 3600
+    },
+    "habits": {
+      "type": "string",
+      "label": "Habits",
+      "description": "Up to six, with commas between them.",
+      "default": "Water, Move, Read"
+    },
+    "event_name": {
+      "type": "string",
+      "label": "Countdown: name",
+      "description": "Like Holiday, or Launch day.",
+      "default": ""
+    },
+    "event_date": {
+      "type": "string",
+      "label": "Countdown: date",
+      "description": "Like 2026-12-25, or 12-25 for every year.",
+      "default": ""
+    },
+    "alarm": {
+      "type": "string",
+      "label": "Alarm",
+      "description": "A time like 7:00. Empty: off. Follows the weekdays switch.",
+      "default": ""
+    },
+    "nudge": {
+      "type": "enum",
+      "label": "Break reminders",
+      "description": "Water, stretch, look away, walk. Between 9 and 18.",
+      "default": "off",
+      "options": [
+        {
+          "value": "off",
+          "label": "Off"
+        },
+        {
+          "value": "30",
+          "label": "Every 30 minutes"
+        },
+        {
+          "value": "60",
+          "label": "Every hour"
+        },
+        {
+          "value": "90",
+          "label": "Every 90 minutes"
+        }
+      ]
+    },
+    "choices": {
+      "type": "string",
+      "label": "Decide: my list",
+      "description": "What it picks from, with commas: Pizza, Sushi, Salad",
+      "default": ""
+    },
+    "sign": {
+      "type": "string",
+      "label": "Sign: your own",
+      "description": "A line for your sign, two short words fit best.",
+      "default": ""
+    },
+    "cities": {
+      "type": "string",
+      "label": "World clock: cities",
+      "description": "Up to six, with commas. Their names are sent to open-meteo.com.",
+      "default": ""
+    },
+    "meeting_rate": {
+      "type": "integer",
+      "label": "Meeting cost: per person, an hour",
+      "description": "For the meeting cost meter.",
+      "default": 60,
+      "min": 1,
+      "max": 2000
+    },
+    "currency": {
+      "type": "string",
+      "label": "Meeting cost: currency",
+      "description": "The sign before the number.",
+      "default": "$"
+    }
+  }
+}
