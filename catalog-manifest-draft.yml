@@ -1,10 +1,10 @@
 # For busy-app/busy-apps-catalog: applications/io.github.unodomination.glim/manifest.yml
-# Fill in origin and commit_sha when the repository is public.
+# Set commit_sha to the newest commit that changes app/ before sending it.
 sourcecode:
   type: git
   location:
     origin: https://github.com/UnoDomination/glim.git
-    commit_sha: <40 characters>  # v1.0.0
+    commit_sha: 5e937e239a921debacb9d89e28baf1a83ca9caf0  # v1.0.0
     subdir: app
 
 category: games
