@@ -4,7 +4,7 @@ sourcecode:
   type: git
   location:
     origin: https://github.com/UnoDomination/glim.git
-    commit_sha: 5e937e239a921debacb9d89e28baf1a83ca9caf0  # v1.0.0
+    commit_sha: 5c61e7efa171d22e66c1f97a92fd6ff62477f98e  # v1.0.0
     subdir: app
 
 category: games
