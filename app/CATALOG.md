@@ -1,6 +1,6 @@
 # A desk pet with a language model inside
 
-Glim writes its own sentences, word by word, on the bar itself: no account, no cloud. And it has 26 things to do, from a focus coach to a game of falling snacks.
+**The AI runs on the device, not in the cloud.** Glim writes its own sentences on the bar itself, offline: no account, no API key, no internet needed. And it has 26 things to do, from a focus coach to a game of falling snacks.
 
 ## Talk
 - **Ask me**: 48 topics, a new answer every time. Watch it choose between words, or choose for it

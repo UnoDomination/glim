@@ -4,6 +4,9 @@ A glowing pet for the BUSY Bar with a language model inside, and 26 things to do
 word by word, on the bar itself, and types them out letter by letter. It talks about what you ask and about your day: the
 weather, your habits, how you feel.
 
+**The AI runs on the device itself.** It talks and plays offline: no cloud, no account, no API key. Wi-Fi is optional, for
+weather, world clock, news and price watch.
+
 Turn the wheel to choose its egg, press, and it hatches. Then four short steps: its name, its personality, its background
 and your city. Every step can be skipped with Back, or all at once, and every choice shows on the bar while you turn: a
 personality says something, the background changes, a city shows its time and weather.
@@ -55,7 +58,7 @@ Start opens the menu.
 It also hatches from an egg, grows up twice (16 new topics each time), learns tricks from treats, sleeps at night, and can
 remind you to drink, stretch, look up or walk.
 
-The model and the games run on the bar and send nothing. Wi-Fi is used by: the weather and the world clock (the names of
+The language model and the games run on the device and send nothing. They need no internet. Wi-Fi is used by: the weather and the world clock (the names of
 the cities you set, then their positions, go to open-meteo.com), the news (Hacker News, when you open it), and Watch
 (Coinbase for the ready ones, or your own link).
 

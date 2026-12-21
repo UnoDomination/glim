@@ -1,38 +1,131 @@
 # Glim
 
-A glowing pet for the BUSY Bar with a language model inside, and 26 things to do with it. It writes its own sentences,
-word by word, on the bar itself, and types them out letter by letter. It talks about what you ask and about your day: the
-weather, your habits, how you feel.
+### The AI pet that lives on your desk. It runs on the device, not in the cloud.
+
+Glim is a glowing pet for the BUSY Bar with a real language model inside. It thinks up its own sentences and types them
+out letter by letter. It plays games with you, keeps you focused and looks after your day.
 
 <p align="center"><img src="pictures/front-and-back-sakura.gif" width="720" alt="The bar turns from Glim typing a sentence on the front to the words it chooses between on the back"></p>
 
-## See it
+## 100% on-device AI
 
-It types every sentence letter by letter, on the bar itself:
+**The AI runs on the BUSY Bar itself.** Every word is worked out by the chip inside the bar.
+
+- **Works offline.** Unplug the internet and it still talks, plays, times your focus and tracks your habits.
+- **No cloud.** No server ever sees what you ask or how you feel.
+- **No account, no API key, no subscription.** Install it and it hatches.
+- **Your data stays on the bar.** Moods, habits, notes and scores are saved there.
+
+Wi-Fi is optional. It is only for extras that need live facts: weather, world clock, news and price watch.
+
+## Watch it think
 
 <p align="center"><img src="pictures/typing-space.gif" width="720" alt="Glim types a sentence, with the space background"></p>
 
-The back display shows the words it is choosing between, and the menu:
+While the front types, the back shows its mind at work: the words it is choosing between, and how sure it is of each.
 
 | Choosing a word | The menu |
 |---|---|
 | <img src="pictures/back-choosing-words.png" alt="Back display: the words Glim chooses between"> | <img src="pictures/back-menu.png" alt="Back display: the menu"> |
 
-It lives in space, a forest, the ocean, falling snow, green code and more. The background changes while you turn the wheel:
+<table>
+<tr>
+<td width="50%" valign="top"><b>Write with me</b><br>It offers the next words, you choose. Together you write a line.<br><br><img src="pictures/write-with-me.gif" alt="Write with me"></td>
+<td width="50%" valign="top"><b>Mind meld</b><br>Can you guess the word it will say next?<br><br><img src="pictures/mind-meld.gif" alt="Mind meld"></td>
+</tr>
+</table>
+
+## Choose your Glim
+
+Aqua, coral or gold. Turn the wheel to pick an egg, press, and it hatches. Then it grows from baby to kid to adult, and
+learns the tricks you reward.
+
+<p align="center"><img src="pictures/every-glim.gif" width="800" alt="Aqua, coral and gold Glim as a baby, a kid and an adult, all doing a trick"></p>
+
+<table>
+<tr>
+<td width="50%" valign="top"><b>Hatch a coral one</b><br>Turn the wheel until you like the egg.<br><br><img src="pictures/hatch-coral.gif" alt="Hatch a coral one"></td>
+<td width="50%" valign="top"><b>Hatch a gold one</b><br>Four short steps and it is yours. You can skip them all.<br><br><img src="pictures/hatch-gold.gif" alt="Hatch a gold one"></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><b>Coral</b><br>Splitting in two, one of its six tricks.<br><br><img src="pictures/coral-glim.gif" alt="Coral"></td>
+<td width="50%" valign="top"><b>Gold</b><br>Jumping for a treat.<br><br><img src="pictures/gold-glim.gif" alt="Gold"></td>
+</tr>
+</table>
+
+## Play
+
+Seven things to play between meetings. All of them work offline.
+
+<table>
+<tr>
+<td width="50%" valign="top"><b>20 questions</b><br>Think of a pizza. It asks, narrows it down, and guesses it.<br><br><img src="pictures/20-questions.gif" alt="20 questions"></td>
+<td width="50%" valign="top"><b>Mind reader</b><br>Go left or right. It learns your pattern and predicts your next move.<br><br><img src="pictures/mind-reader.gif" alt="Mind reader"></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><b>Copy me</b><br>Remember a row of moves that keeps growing.<br><br><img src="pictures/copy-me.gif" alt="Copy me"></td>
+<td width="50%" valign="top"><b>Quick hands</b><br>Wait for it... now! Your reaction time in milliseconds.<br><br><img src="pictures/quick-hands.gif" alt="Quick hands"></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><b>Snack rain</b><br>Turn the wheel to catch snacks. Purple is poison.<br><br><img src="pictures/snack-rain.gif" alt="Snack rain"></td>
+<td width="50%" valign="top"><b>Decide</b><br>Yes or no, and the AI tells you why. Or a coin, a dice, your own list.<br><br><img src="pictures/decide.gif" alt="Decide"></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><b>Score board</b><br>For the table in the next room.<br><br><img src="pictures/score-board.gif" alt="Score board"></td>
+</tr>
+</table>
+
+## Get things done
+
+<table>
+<tr>
+<td width="50%" valign="top"><b>Focus</b><br>A timer that learns your best hours, while small creatures evolve on the back.<br><br><img src="pictures/focus-timer.gif" alt="Focus"></td>
+<td width="50%" valign="top"><b>Meeting cost</b><br>Watch what this meeting costs, live.<br><br><img src="pictures/meeting-cost.gif" alt="Meeting cost"></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><b>Sign</b><br>On a call, do not disturb, come say hi, or your own words.<br><br><img src="pictures/door-sign.gif" alt="Sign"></td>
+<td width="50%" valign="top"><b>Breathe</b><br>Two minutes to calm down: calm, box or sleepy.<br><br><img src="pictures/breathe.gif" alt="Breathe"></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><b>Timer</b><br>Timer, stopwatch and alarm. They go on whatever Glim does.<br><br><img src="pictures/timer.gif" alt="Timer"></td>
+</tr>
+</table>
+
+## Your day
+
+<table>
+<tr>
+<td width="50%" valign="top"><b>Check in</b><br>Say how you feel. It keeps 14 days and answers you.<br><br><img src="pictures/check-in.gif" alt="Check in"></td>
+<td width="50%" valign="top"><b>Habits</b><br>Up to six, with streaks. It cheers when they are all done.<br><br><img src="pictures/habits.gif" alt="Habits"></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><b>Today</b><br>Weather, habits, focus, mood and countdown on one page. Then a thought about it.<br><br><img src="pictures/today.gif" alt="Today"></td>
+<td width="50%" valign="top"><b>Out the door</b><br>When to go and what to take. It learns if you run late.<br><br><img src="pictures/out-the-door.gif" alt="Out the door"></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><b>World clock</b><br>Who is asleep and who is at work, in six cities.<br><br><img src="pictures/world-clock.gif" alt="World clock"></td>
+</tr>
+</table>
+
+## Make it yours
+
+15 places to live, or let it follow the time of day. Each one can be darker or lighter, and it changes live while you
+turn the wheel.
 
 <p align="center"><img src="pictures/choose-a-background.gif" width="720" alt="Turning the wheel through the backgrounds"></p>
 
 <p align="center"><img src="pictures/all-backgrounds.png" width="800" alt="Glim on 15 backgrounds"></p>
 
-| It hatches from an egg | Focus timer |
-|---|---|
-| <img src="pictures/hatching.gif" alt="The egg hatches"> | <img src="pictures/focus-timer.gif" alt="The focus timer"> |
-| **Snack rain** | **Front and back, green code** |
-| <img src="pictures/snack-rain.gif" alt="The game Snack rain"> | <img src="pictures/front-and-back-code.gif" alt="The bar turns from front to back with the code background"> |
+<table>
+<tr>
+<td width="50%" valign="top"><b>It hatches from an egg</b><br>The first thing you see.<br><br><img src="pictures/hatching.gif" alt="It hatches from an egg"></td>
+<td width="50%" valign="top"><b>Front and back, green code</b><br>For the developers.<br><br><img src="pictures/front-and-back-code.gif" alt="Front and back, green code"></td>
+</tr>
+</table>
 
-Recorded in the BUSY Bar emulator and drawn on its 2D bar and 3D model.
+<sub>Everything here was recorded in the BUSY Bar emulator, with example data, and drawn on its 2D bar and 3D model.</sub>
 
-## What it does
+## Everything it does
 
 Turn the wheel to choose its egg, press, and it hatches. Then four short steps: its name, its personality, its background
 and your city. Every step can be skipped with Back, or all at once, and every choice shows on the bar while you turn: a
@@ -85,7 +178,7 @@ Start opens the menu.
 It also hatches from an egg, grows up twice (16 new topics each time), learns tricks from treats, sleeps at night, and can
 remind you to drink, stretch, look up or walk.
 
-The model and the games run on the bar and send nothing. Wi-Fi is used by: the weather and the world clock (the names of
+The language model and the games run on the device and send nothing. They need no internet. Wi-Fi is used by: the weather and the world clock (the names of
 the cities you set, then their positions, go to open-meteo.com), the news (Hacker News, when you open it), and Watch
 (Coinbase for the ready ones, or your own link).
 
