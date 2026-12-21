@@ -1,15 +1,16 @@
 # Glim
 
-### The AI pet that lives on your desk. It runs on the device, not in the cloud.
+### A desk pet with a local LLM. It runs on the BUSY Bar itself, not in the cloud.
 
-Glim is a glowing pet for the BUSY Bar with a real language model inside. It thinks up its own sentences and types them
+Glim is a glowing pet for the BUSY Bar with a real language model running locally inside it. It thinks up its own sentences and types them
 out letter by letter. It plays games with you, keeps you focused and looks after your day.
 
 <p align="center"><img src="pictures/front-and-back-sakura.gif" width="720" alt="The bar turns from Glim typing a sentence on the front to the words it chooses between on the back"></p>
 
-## 100% on-device AI
+## A local LLM, 100% on the device
 
-**The AI runs on the BUSY Bar itself.** Every word is worked out by the chip inside the bar.
+**The language model runs on the BUSY Bar itself.** All 132,097 weights of it. Every word is worked out by the chip inside the
+bar, not on a server and not on your computer.
 
 - **Works offline.** Unplug the internet and it still talks, plays, times your focus and tracks your habits.
 - **No cloud.** No server ever sees what you ask or how you feel.

@@ -4,7 +4,7 @@ A glowing pet for the BUSY Bar with a language model inside, and 26 things to do
 word by word, on the bar itself, and types them out letter by letter. It talks about what you ask and about your day: the
 weather, your habits, how you feel.
 
-**The AI runs on the device itself.** It talks and plays offline: no cloud, no account, no API key. Wi-Fi is optional, for
+**It is a local LLM: the language model runs on the BUSY Bar itself.** It talks and plays offline: no cloud, no account, no API key. Wi-Fi is optional, for
 weather, world clock, news and price watch.
 
 Turn the wheel to choose its egg, press, and it hatches. Then four short steps: its name, its personality, its background

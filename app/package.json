@@ -2,7 +2,7 @@
   "name": "glim",
   "private": true,
   "version": "1.0.0",
-  "description": "A glowing pet with a real brain: teach it tricks, and it talks with a language model that runs on the BUSY Bar.",
+  "description": "A desk pet with a local LLM running on the bar itself. No cloud, works offline. Chat, games, focus and habits.",
   "type": "module",
   "scripts": {
     "build": "busy-cli build",
