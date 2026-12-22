@@ -27,7 +27,7 @@ While the front types, the back shows its mind at work: the words it is choosing
 
 | Choosing a word | The menu |
 |---|---|
-| <img src="pictures/back-choosing-words.png" alt="Back display: the words Glim chooses between"> | <img src="pictures/back-menu.png" alt="Back display: the menu"> |
+| <img src="pictures/back-late-night.png" alt="Back display: the words Glim chooses between"> | <img src="pictures/back-menu.png" alt="Back display: the menu"> |
 
 <table>
 <tr>
