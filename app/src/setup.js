@@ -401,6 +401,7 @@ export function steps(g) {
       })(done, back), peek.stop);
     } },
     chatty: { title: "How lively", now: () => label(chats, s.chatty), make: enumOf(g, "I am", "chatty", chats, (v, turned) => turned && g.act(v === "calm" ? "idle" : v === "normal" ? "talk" : "happy") && false) },
+    aware: { title: "Speaks up", now: () => (s.aware ? "yes" : "no"), make: enumOf(g, "I notice", "aware", [[true, "Yes, tell me", "weather, late"], [false, "Only if asked", ""]]) },
     sound: { title: "Sounds", now: () => (s.sound ? "on" : "off"), make: enumOf(g, "Sounds", "sound", onOff("I sing", "shh"), (v, turned) => {
       s.sound = v;
       if (v && turned) g.sound("sing");
@@ -449,7 +450,7 @@ function tour(g, done, back) {
     ["Turn the", "wheel!", ["When I rest, a turn", "asks me for a trick.", "Left and right are two signs."], "Try it: turn the wheel"],
     ["Good? Press", "the wheel!", ["That is a treat. I will do", "that trick more for that turn.", "Back means: not like that."], "Try it: press the wheel"],
     ["Ask me!", "Press Start", ["I have a language model", "in here. No cloud. I choose", "every word on this bar."], "Try it: press Start"],
-    ["Start opens", "the menu", ["Talk: I answer and write", "My day: weather, habits, news", "Work: focus, timer, sign", "Play: seven games", "Glim: background, set up"], "Start: next"],
+    ["Start opens", "the menu", ["Talk: I answer, write, joke", "My day: weather, habits, news", "Work: focus, timer, sign", "Play: seven games", "Glim: background, set up"], "Start: next"],
     ["Hold Back", "to leave me", ["I remember everything.", "Words you like, tricks,", "good days and hard ones.", "I grow up twice."], "Start: finish"],
   ];
   const view = () => {

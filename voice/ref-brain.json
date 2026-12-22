@@ -4,27 +4,27 @@
    "<dev>",
    "<bugs>"
   ],
-  "greedy": "<dev> <bugs> a bug is a tiny guest who lives in line nine . it comes back on friday .",
+  "greedy": "<dev> <bugs> a bug is a story with a missing word . it comes back on friday .",
   "top": [
    [
     "a",
-    13.003
+    12.737
    ],
    [
     "i",
-    12.045
+    11.3
    ],
    [
     "did",
-    11.884
+    10.758
    ],
    [
-    "some",
-    11.335
+    "if",
+    10.617
    ],
    [
     "my",
-    11.313
+    10.546
    ]
   ]
  },
@@ -33,27 +33,27 @@
    "<sweet>",
    "<tired>"
   ],
-  "greedy": "<sweet> <tired> being tired is what happens after a long good try . so close your eyes for five minutes .",
+  "greedy": "<sweet> <tired> being tired is your body asking nicely . so do the small thing and leave the big thing .",
   "top": [
    [
     "being",
-    12.644
+    12.627
    ],
    [
     "i",
-    12.11
+    12.596
    ],
    [
     "you",
-    11.679
+    11.496
    ],
    [
-    "some",
-    11.109
+    "did",
+    11.119
    ],
    [
-    "good",
-    10.948
+    "my",
+    11.057
    ]
   ]
  },
@@ -62,27 +62,27 @@
    "<sassy>",
    "<coffee>"
   ],
-  "greedy": "<sassy> <coffee> coffee is a warm hug for your hands . so drink water with it .",
+  "greedy": "<sassy> <coffee> coffee is the first good idea of the day . so drink water with it .",
   "top": [
    [
     "coffee",
-    13.288
+    13.365
    ],
    [
     "i",
-    12.279
+    12.187
    ],
    [
-    "some",
-    11.781
+    "oh",
+    11.716
    ],
    [
-    "if",
-    11.694
+    "honestly",
+    11.653
    ],
    [
     "did",
-    11.386
+    11.614
    ]
   ]
  },
@@ -91,27 +91,85 @@
    "<dev>",
    "<hello>"
   ],
-  "greedy": "<dev> <hello> hello world . and hello you .",
+  "greedy": "<dev> <hello> hello . i saved you a crunchy berry .",
   "top": [
    [
     "hello",
-    16.315
+    16.365
    ],
    [
     "you",
-    16.008
+    16.004
    ],
    [
     "hi",
-    15.643
+    15.902
    ],
    [
     "oh",
-    14.633
+    15.289
    ],
    [
     "okay",
-    10.597
+    10.452
+   ]
+  ]
+ },
+ {
+  "ctl": [
+   "<sweet>",
+   "<late>"
+  ],
+  "greedy": "<sweet> <late> oooh . it is late . even the sock is asleep .",
+  "top": [
+   [
+    "oooh",
+    14.614
+   ],
+   [
+    "it",
+    13.993
+   ],
+   [
+    "still",
+    13.876
+   ],
+   [
+    "my",
+    13.405
+   ],
+   [
+    "one",
+    13.405
+   ]
+  ]
+ },
+ {
+  "ctl": [
+   "<sassy>",
+   "<hot>"
+  ],
+  "greedy": "<sassy> <hot> woah . a bit hot today . i feel like a cookie .",
+  "top": [
+   [
+    "woah",
+    13.24
+   ],
+   [
+    "hot",
+    13.208
+   ],
+   [
+    "it",
+    12.651
+   ],
+   [
+    "so",
+    12.274
+   ],
+   [
+    "drink",
+    12.266
    ]
   ]
  }

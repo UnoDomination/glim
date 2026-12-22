@@ -1,8 +1,12 @@
 // How wide each letter of the bar's "small" font is, from space to ~, one base-36 digit each (from @busy-app/busy-lib).
 const W = "22464552334423234344444444234444555555555245465555554546444333444444443442342644443434464444245";
-export function widthOf(text) {
+// The bold and the extra large font, for signs.
+const BOLD = "54489982444734467777777777235757a777766775676a877777778b777464755666666665565866665666787665456";
+const HUGE = "436a9ba3557734368588888888335757c88887788578798888887899887464855888877885787988888878998876368";
+export function widthOf(text, font) {
+  const table = font === "bold" ? BOLD : font === "extra_large" ? HUGE : W;
   let w = 0;
-  for (let i = 0; i < text.length; i++) w += parseInt(W[text.charCodeAt(i) - 32] || "5", 36);
+  for (let i = 0; i < text.length; i++) w += parseInt(table[text.charCodeAt(i) - 32] || "5", 36);
   return w;
 }
 /** Splits a text over the two lines beside the pet; what does not fit is cut. */

@@ -118,7 +118,7 @@ for at in range(0, len(w), B):
 import topics
 (dst / "topics.js").write_text("// Made by voice/train.py: what it can be asked about, by age.\nexport default " + json.dumps([topics.START, topics.GROWN, topics.OLD]) + ";\n")
 ref = []
-for c in [["<dev>", "<bugs>"], ["<sweet>", "<tired>"], ["<sassy>", "<coffee>"], ["<dev>", "<hello>"]]:
+for c in [["<dev>", "<bugs>"], ["<sweet>", "<tired>"], ["<sassy>", "<coffee>"], ["<dev>", "<hello>"], ["<sweet>", "<late>"], ["<sassy>", "<hot>"]]:
     t = [idx[x] for x in c]; 
     with torch.no_grad(): lo = m(torch.tensor([t]))[0, -1]
     ref.append(dict(ctl=c, greedy=say(c, greedy=True), top=[[words[i], round(v, 3)] for v, i in zip(*[z.tolist() for z in lo.topk(5)])]))

@@ -13,9 +13,11 @@ import { createFocus } from "./focus.js";
 import { createReader, createTwenty } from "./games.js";
 import * as daily from "./daily.js";
 import { createClocks, createDoor, createWatch } from "./outside.js";
+import { OUTFITS, createMoments, dressFor, dressNow } from "./moments.js";
 import * as more from "./more.js";
 import { random, stir } from "./random.js";
 import * as setup from "./setup.js";
+import { createSign } from "./signs.js";
 import { widthOf } from "./widths.js";
 import * as wordplay from "./words.js";
 
@@ -106,7 +108,7 @@ function sound(name) {
 
 // ------------------------------------------------------------------------------------------------ what it remembers
 
-const settings = { name: "Glim", color: "aqua", personality: "dev", chatty: "normal", clock: true, sound: true, city: "", leave_at: "", weekdays: true, watch_name: "", watch_url: "", watch_path: "", watch_every: 120, watch_what: "own", meeting_rate: 60, currency: "$", background: "space", brightness: "normal", habits: "Water, Move, Read", event_name: "", event_date: "", choices: "", alarm: "", nudge: "off", sign: "", cities: "" };
+const settings = { name: "Glim", color: "aqua", personality: "dev", chatty: "normal", clock: true, sound: true, city: "", leave_at: "", weekdays: true, watch_name: "", watch_url: "", watch_path: "", watch_every: 120, watch_what: "own", meeting_rate: 60, currency: "$", background: "space", brightness: "normal", habits: "Water, Move, Read", event_name: "", event_date: "", choices: "", alarm: "", nudge: "off", sign: "", cities: "", aware: true, outfit: "auto" };
 const pageSettings = {};
 let pet = { v: 1, stage: -1, xp: 0, w: [[], [], []], liked: {}, last: 0, day: "", known: {} };
 for (const w of pet.w) for (let i = 0; i < TRICKS.length; i++) w.push(0);
@@ -200,18 +202,40 @@ function world(force) {
   }
 }
 
+// What it wears is an animation of its own that moves as the body does (art/wear.py). Tricks are done without clothes.
+const WORN = ["idle", "think", "talk", "happy", "left", "back", "eat", "no"];
+let dressed; // what goes with what it is doing or talking about
+let pose = "";
+function outfit() {
+  if (settings.outfit !== "auto") return settings.outfit === "none" ? undefined : settings.outfit;
+  return dressed || (mode === "sleep" ? "nightcap" : dressNow(door && door.sky()));
+}
+const clothes = (section, x, more) => {
+  const o = pet.stage < 0 ? undefined : outfit();
+  if (!o || (WORN.indexOf(section) < 0 && !(o === "nightcap" && section === "sleep"))) return [];
+  return [Object.assign({ id: "wear", type: "animation", path: `animations/wear_${STAGES[pet.stage]}.anim`, section: `${o}_${section}`, loop: !FRAMES[section], x, y: 0, z_index: 4 }, more)];
+};
+function dress(o) {
+  if (o === dressed) return;
+  dressed = o;
+  if (pose === "idle") act("idle");
+}
+
 /** Plays a section of the pet. A section that does not loop is followed by `then`. */
 function act(section, then, led) {
   cancel(after);
+  pose = section;
   const file = pet.stage < 0 ? `egg_${settings.color}` : `glim_${settings.color}_${STAGES[pet.stage]}`;
   const once = FRAMES[section];
   const x = aside && section !== "left" && section !== "back" ? ASIDE : 0;
-  show([{ id: "glim", type: "animation", path: `animations/${file}.anim`, section, loop: !once, x, y: 0, z_index: 3 }], led);
+  show([{ id: "glim", type: "animation", path: `animations/${file}.anim`, section, loop: !once, x, y: 0, z_index: 3 }].concat(clothes(section, x)), led);
+  const wears = clothes(section, x).length > 0;
+  if (!wears) drop(["wear"]);
   if (once) {
     // The bar's player stops for good when a section ends. So a loop is lined up behind each one; the two hops have a
     // tail of their own for that, since the pet stands elsewhere after them.
     const loop = section === "tap" ? "egg" : section === "crack" ? "cracked" : section === "hatch" || section === "left" || section === "back" ? "" : "idle";
-    if (loop) queue.push({ draw: [{ id: "glim", type: "animation", path: `animations/${file}.anim`, section: loop, loop: true, await_previous_end: true, x, y: 0, z_index: 3 }] });
+    if (loop) queue.push({ draw: [{ id: "glim", type: "animation", path: `animations/${file}.anim`, section: loop, loop: true, await_previous_end: true, x, y: 0, z_index: 3 }].concat(wears ? clothes(loop, x, { await_previous_end: true }) : []) });
     pump();
     if (then) after = later(then, once * 40 + 40);
   }
@@ -290,7 +314,7 @@ function brainView(cue, trick, line) {
 
 /** The voice brain: the words it may say next and how likely each is. */
 function voiceView(guesses, at, lit, steering, head, footer) {
-  const e = [text("v.head", head ? head.toUpperCase() : steering ? "YOU PICK" : speech && speech.asked ? speech.ctx.toUpperCase() : "NEXT WORD", 2, 0, 15), text("v.size", `${Math.round(mind.size / 1000)}k weights`, BACK_W, 0, 9, "top_right"), box("v.rule", 0, 9, BACK_W, 1, 4)];
+  const e = [text("v.head", head ? head.toUpperCase() : steering ? "YOU PICK" : speech && speech.why ? speech.why.toUpperCase() : speech && speech.asked ? speech.ctx.toUpperCase() : "NEXT WORD", 2, 0, 15), text("v.size", `${Math.round(mind.size / 1000)}k weights`, BACK_W, 0, 9, "top_right"), box("v.rule", 0, 9, BACK_W, 1, 4)];
   for (let i = 0; i < 6; i++) {
     const g = guesses[i];
     const y = 11 + 10 * i;
@@ -309,7 +333,7 @@ function voiceView(guesses, at, lit, steering, head, footer) {
 
 // ------------------------------------------------------------------------------------------------ talking
 
-let speech; // { ctx, words, guesses, at, steering, stop, timer }
+let speech; // { ctx, why, words, guesses, at, steering, stop, timer }
 
 /** The words as people write them: no space before a full stop, capitals after one. */
 function pieces(words) {
@@ -416,10 +440,12 @@ function stepAside(then) {
   act("left", then);
 }
 
-function speak(ctx, asked) {
+/** Writes about a subject. `asked`: you wanted it. `why`: what made it think of that, for the back display. */
+function speak(ctx, asked, why) {
   if (speech || mode === "grow" || pet.stage < 0) return;
   mode = "talk";
-  speech = { ctx, asked, words: [], guesses: [], at: 0, steering: false, nudge: tastes(ctx) };
+  dressed = dressFor(ctx);
+  speech = { ctx, asked, why, words: [], guesses: [], at: 0, steering: false, nudge: tastes(ctx) };
   const me = speech;
   stepAside(() => {
     act(me.words.length ? "talk" : "think");
@@ -489,7 +515,7 @@ function said() {
   pet.said = (pet.said || 0) + 1;
   console.log(`${STAGES[pet.stage]} <${me.ctx}>${me.steered ? " (steered)" : ""}: ${me.words.join(" ")}`);
   act("idle");
-  foot(me.asked ? "Start: again   Turn: topic" : "OK: more   Back: less");
+  foot(me.asked ? `Start: again   Turn: ${me.asked === "write" ? "other" : "topic"}` : "OK: more   Back: less");
   me.timer = later(hush, (me.asked ? 9000 : 2600) + 260 * me.words.length);
   save();
 }
@@ -536,6 +562,7 @@ function openAsk(turn) {
   const all = known();
   chosen = (chosen + turn + all.length) % all.length;
   stepAside(() => mode === "ask" && act("idle"));
+  dress(dressFor(all[chosen]));
   show([
     { id: "say0", type: "text", text: "Ask about", font: "small", color: "#FFFFFFB0", x: TEXT_X, y: -1, z_index: 6 },
     { id: "say1", type: "text", text: " ", font: "small", color: "#FFFFFFFF", x: TEXT_X, y: 7, z_index: 6 },
@@ -556,6 +583,7 @@ function askNow() {
 let activity; // what is going on at the side: { start, input, redraw, stop }
 let door;
 let watcher;
+let moments;
 let timers;
 let notice; // a reminder on the front display: { timer }
 
@@ -588,7 +616,8 @@ const host = {
   /** Large letters if they fit. */
   big: (id, t, x, y) => ((t = text(id, t, x, y, 15, "top_mid")), (t.font = t.text.length < 9 ? "large" : "small"), t),
   /** Puts the pet somewhere on the front display, for a game. */
-  stand: (x) => show([{ id: "glim", type: "animation", path: `animations/glim_${settings.color}_${STAGES[pet.stage]}.anim`, section: "idle", loop: true, x, y: 0, z_index: 3 }]),
+  stand: (x) => show([{ id: "glim", type: "animation", path: `animations/glim_${settings.color}_${STAGES[pet.stage]}.anim`, section: "idle", loop: true, x, y: 0, z_index: 3 }].concat(clothes("idle", x))),
+  dress,
   // the language model
   topics: known,
   word: (id) => mind.word(id),
@@ -679,7 +708,9 @@ const host = {
     trying = undefined;
     if (!topic) return aside ? goHome() : rest();
     drop(["say0", "say1", "pickword"]);
-    speak(topic);
+    // A subject, or a subject and what made it think of that.
+    if (Array.isArray(topic)) speak(topic[0], false, topic[1]);
+    else speak(topic);
   },
 };
 function open(next) {
@@ -694,12 +725,13 @@ function open(next) {
 const MENU = [
   ["Talk", 0, [
     ["Ask me", () => `${known().length} topics`, () => ((activity = undefined), openAsk(0))],
+    ["Write me", () => "9 things", () => open(createOrders())],
     ["Write with me", () => "you pick", () => open(wordplay.createWriter(host))],
     ["Mind meld", () => (pet.meld ? `best ${pet.meld}` : "game"), () => open(wordplay.createMeld(host))],
     ["Notebook", () => `${(pet.notes || []).length} lines`, () => open(wordplay.createNotebook(host))],
   ]],
   ["My day", 0, [
-    ["Today", () => "", () => open(daily.createToday(host, door.sky()))],
+    ["Today", () => "", () => open(daily.createToday(host, door.sky(), moments))],
     ["Check in", () => daily.moodToday(pet) || "how are you", () => open(daily.createCheckIn(host))],
     ["Habits", () => { const h = daily.habitsOf(host); return `${h.filter((x) => x.done).length} of ${h.length}`; }, () => need("habits", settings.habits, () => open(daily.createHabits(host)))],
     ["Countdown", () => { const c = daily.countdown(settings); return c ? c.text : "set up"; }, () => need("countdown", settings.event_date, () => open(daily.createCountdown(host)))],
@@ -711,7 +743,7 @@ const MENU = [
     ["Focus", () => `${pet.len || 25} min`, () => open(createFocus(host))],
     ["Timer", () => timers.note(), () => open(timers)],
     ["Breathe", () => "2 min", () => open(daily.createBreathe(host))],
-    ["Sign", () => "", () => open(daily.createSign(host))],
+    ["Sign", () => "7 and yours", () => openCentred(createSign(host))],
     ["Watch", () => watcher.note(), () => need("watch", settings.watch_url || settings.watch_what !== "own", () => open(watcher))],
     ["Meeting cost", () => "", () => open(more.createMeeting(host))],
   ]],
@@ -726,10 +758,52 @@ const MENU = [
   ]],
   ["Glim", 0, [
     ["Background", () => (daily.PLACES.find((p) => p[0] === look().background) || ["", ""])[1], () => openCentred(daily.createPlace(host))],
+    ["Outfit", () => OUTFITS.find((o) => o[0] === settings.outfit)[1], () => open(createWardrobe())],
     ["Set up", () => "everything", () => open(setup.createChoices(host))],
     ["Badges", () => `${daily.badges(host).filter((b) => b.got).length} got`, () => open(daily.createBadges(host))],
   ]],
 ];
+/** What it wears while you use a thing, and already while the menu points at it. */
+const DRESS = { "Write me": "glasses", "Write with me": "glasses", "Mind meld": "wizard", Notebook: "glasses", Habits: "band", Countdown: "party", "World clock": "shades", News: "glasses", Focus: "phones", Timer: "band", Sign: "headset", Watch: "crown", "Meeting cost": "headset", Decide: "wizard", "Mind reader": "wizard", "20 questions": "glasses", "Quick hands": "band", "Snack rain": "chef", "Copy me": "party", "Score board": "crown", Badges: "crown" };
+
+const ORDERS = [["Excuse", "excuse"], ["Fortune", "fortune"], ["Commit message", "commit"], ["Tiny story", "story"], ["Pep talk", "pep"], ["Compliment", "compliment"], ["Roast", "roast"], ["Icebreaker", "icebreak"], ["Rubber duck", "duck"]];
+let ordered = 0;
+/** Things it writes when you ask: an excuse, a fortune, a commit message. */
+function createOrders() {
+  const c = daily.chooser(host, "Write me", () => "all new", () => ORDERS.map((o) => ({ name: o[0] })), "Turn: choose   Start: write", (i) => {
+    ordered = i;
+    activity.stop();
+    activity = undefined;
+    drop(["say0", "say1", "pickword"]);
+    speak(ORDERS[i][1], "write", ORDERS[i][0]);
+    return false;
+  }, (i) => {
+    const name = ORDERS[i][0].replace(" message", "");
+    host.lines(name === "Rubber duck" ? "Be my" : /^[EI]/.test(name) ? "Write me an" : "Write me a", name);
+    dress(dressFor(ORDERS[i][1]));
+  });
+  return Object.assign({}, c, { start: () => (c.start(), ordered && c.input("encoder", ordered)) });
+}
+/** The wardrobe: it tries on what you turn to. */
+function createWardrobe() {
+  const had = settings.outfit;
+  const c = daily.chooser(host, "Outfit", () => `${OUTFITS.length - 2} to wear`, () => OUTFITS.map((o) => ({ name: o[1], note: o[0] === had ? "now" : o[0] === "auto" ? "work, weather, day" : "" })), "Turn: try on   Start: wear it", (i) => {
+    settings.outfit = had;
+    host.set("outfit", OUTFITS[i][0]);
+    sound("learned");
+    host.leave();
+    return false;
+  }, (i) => {
+    settings.outfit = OUTFITS[i][0];
+    host.lines(i ? "How about" : "I choose:", OUTFITS[i][1]);
+    if (pose === "idle") act("idle");
+  }, () => {
+    settings.outfit = had;
+    host.leave();
+  });
+  const at = OUTFITS.findIndex((o) => o[0] === had);
+  return Object.assign({}, c, { start: () => (c.start(), at > 0 && c.input("encoder", at)), stop: () => activity && settings.outfit !== had && !(pet.own && pet.own.outfit && pet.own.outfit[0] === settings.outfit) && (settings.outfit = had) });
+}
 /** What is not set up yet is set up on the way. If it still is not, that is fine too. */
 function need(step, has, go) {
   if (has) go();
@@ -745,6 +819,7 @@ function menu() {
     timer = later(() => host.leave(), 20000);
     const items = MENU[group][2];
     const title = (g) => (g[0] === "Glim" ? settings.name : g[0]);
+    dress(inside ? DRESS[items[picked[group]][0]] : undefined);
     if (inside) {
       host.lines(title(MENU[group]), items[picked[group]][0]);
       listView(title(MENU[group]).toUpperCase(), " ", items.map((m) => ({ name: m[0], note: m[1]().slice(0, 13) })), picked[group], "Start: go   Back: menu");
@@ -791,6 +866,7 @@ function openCentred(next) {
  * ran out does not wait for the end of a sentence. */
 function remind() {
   if (!door || notice) return;
+  if (activity && activity.quiet && !timers.due()) return;
   if (timers.due() && (speech || mode === "ask")) {
     if (speech) endSpeech();
     if (ask) cancel(ask.timer);
@@ -803,7 +879,7 @@ function remind() {
   const [a, b, ctx, loud] = news;
   console.log(`reminder: ${a} ${b}`);
   mode = "activity";
-  const me = { ctx, timer: later(() => unremind(), loud ? 30000 : 12000) };
+  const me = { ctx, timer: later(() => unremind(ctx), loud ? 30000 : 12000) };
   notice = me;
   const ring = (n) => {
     if (notice !== me || !n) return;
@@ -811,7 +887,9 @@ function remind() {
     me.ring = later(() => ring(n - 1), 3000);
   };
   ring(loud ? 9 : 1);
+  if (activity && activity.quiet) activity.stop();
   drop(["big", "bar0", "bar1"]);
+  if (ctx) dressed = dressFor(ctx);
   stepAside(() => {});
   lines(a, b);
   act("happy", undefined, LED[settings.color]);
@@ -821,6 +899,7 @@ function unremind(topic) {
   cancel(notice.ring);
   notice = undefined;
   drop(["say0", "say1", "pickword"]);
+  if (activity && activity.quiet) return host.centre(() => activity && activity.start());
   if (activity && activity.centred) return host.leave();
   if (!activity) return topic ? speak(topic) : goHome();
   if (activity.redraw) return activity.redraw();
@@ -917,6 +996,7 @@ function rest() {
   if (pet.stage < 2 && pet.xp >= GROW_AT[pet.stage]) return grow();
   mode = "idle";
   aside = false;
+  dressed = undefined;
   world(true);
   act("idle");
   brainView();
@@ -938,6 +1018,7 @@ function grow() {
 }
 function sleep() {
   mode = "sleep";
+  dressed = undefined;
   act("sleep");
   brainView(undefined, undefined, "Asleep");
   plan();
@@ -961,6 +1042,10 @@ function tick() {
   if (pet.stage < 0) return world();
   if (mode !== "boot" && mode !== "grow") remind();
   if (mode === "idle" || mode === "sleep") world();
+  if (mode === "idle" && pet.ready) {
+    const seen = moments.check(door.sky(), (Date.now() - touched) / 60000);
+    if (seen) return speak(seen[0], false, seen[1]);
+  }
   if (mode === "idle" && nightTime() && Date.now() - touched > 180000) return sleep();
   if (mode === "sleep" && !nightTime()) return rest();
   if (Date.now() < nextIdea) return;
@@ -1014,7 +1099,7 @@ function onInput(event) {
   if (mode === "egg-busy" || mode === "grow" || mode === "boot") return;
   if (mode === "sleep") {
     mode = "idle";
-    return speak(nightTime() ? "night" : "morning");
+    return speak(nightTime() ? (random() < 0.6 ? "late" : "night") : "morning");
   }
   if (notice) return unremind(key === "start" || key === "ok" ? notice.ctx : undefined);
   if (activity) return activity.input(key, turn);
@@ -1024,11 +1109,11 @@ function onInput(event) {
   }
   if (speech) {
     if (speech.done && speech.asked && !speech.tasted) {
-      if (key === "encoder") return openAsk(turn);
+      if (key === "encoder") return speech.asked === "write" ? open(createOrders()) : openAsk(turn);
       if (key === "start") {
-        const ctx = speech.ctx;
+        const { ctx, asked, why } = speech;
         endSpeech();
-        return speak(ctx, true);
+        return speak(ctx, asked, why);
       }
     }
     if (speech.tasted) return;
@@ -1081,6 +1166,8 @@ async function main() {
   timers = daily.createTimers(host);
   door = createDoor(host);
   watcher = createWatch(host);
+  moments = createMoments(host);
+  if (!OUTFITS.some((o) => o[0] === settings.outfit)) settings.outfit = "auto";
   world();
   if (pet.stage < 0) {
     mode = "egg";

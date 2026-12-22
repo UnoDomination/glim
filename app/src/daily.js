@@ -1,5 +1,6 @@
-// The everyday things: today at a glance, how you feel, habits, a countdown, breathing, decisions, timers, a sign for the
-// door, and the look of the place. Most of them end with a sentence that the language model writes about them.
+// The everyday things: today at a glance, how you feel, habits, a countdown, breathing, decisions, timers and the look
+// of the place. Most of them end with a sentence that the language model writes about them.
+import { weather } from "./moments.js";
 import { random } from "./random.js";
 import { twoLines } from "./widths.js";
 
@@ -362,38 +363,17 @@ export function createTimers(g) {
   };
 }
 
-// ---------------------------------------------------------------- a sign for people who walk by
-export function createSign(g) {
-  const signs = [["On a call", "#FF2020FF"], ["Do not disturb", "#FF2020FF"], ["Deep work", "#FF8000FF"], ["Back soon", "#FFC000FF"], ["At lunch", "#FFC000FF"], ["Come say hi", "#20FF60FF"], ["Free to talk", "#20FF60FF"]];
-  const own = (g.settings.sign || "").replace(/[^\x20-\x7E]/g, "").trim();
-  if (own) signs.unshift([own, "#40A0FFFF"]);
-  let up;
-  const pick = chooser(g, "Sign", () => "", () => signs.map((s) => ({ name: s[0].slice(0, 26) })), "Turn: choose   Start: put up", (i) => {
-    up = signs[i];
-    show();
-    g.act("happy", () => up && g.act("idle"));
-    return false;
-  }, (i) => g.lines.apply(null, twoLines(signs[i][0])));
-  const show = () => {
-    const [a, b] = twoLines(up[0]);
-    if (b) g.lines(a, b, up[1]);
-    else g.lines(" ", a, up[1]);
-    g.setView("sign", [g.box("z.a", 0, 0, g.BACK_W, 80, 15), g.text("z.t", up[0].slice(0, 26), 72, 32, 0, "top_mid"), g.text("z.f", "Back: take it down", 72, 62, 6, "top_mid")]);
-  };
-  return { start: pick.start, input: (key, turn) => (!up ? pick.input(key, turn) : key === "back" ? g.leave() : undefined), redraw: () => (up ? show() : pick.redraw()), stop() {} };
-}
-
 // ---------------------------------------------------------------- today at a glance
 /** What there is to say about this day: the subject the model gets when it speaks of its own accord. */
 export function subject(g, sky) {
   const all = [];
   const c = countdown(g.settings);
   if (c && c.left > 0 && c.left <= 7) all.push("soon");
-  if (sky) all.push(sky.wet >= 50 ? "wet" : sky.low <= 8 ? "cold" : sky.high >= 27 ? "hot" : "clear");
+  if (sky) all.push(weather(sky)[0]);
   if (new Date().getHours() >= 17 && habitsOf(g).some((x) => !x.done)) all.push("habits");
   return all.length ? all[Math.floor(random() * all.length)] : undefined;
 }
-export function createToday(g, sky) {
+export function createToday(g, sky, moments) {
   const pet = g.pet();
   const d = new Date();
   const h = habitsOf(g);
@@ -417,7 +397,7 @@ export function createToday(g, sky) {
       view();
     },
     input(key) {
-      if (key !== "encoder") g.leave(key === "back" ? undefined : subject(g, sky) || (d.getHours() < 11 ? "morning" : "time"));
+      if (key !== "encoder") g.leave(key === "back" ? undefined : (random() < 0.7 && moments.again(sky)) || subject(g, sky) || (d.getHours() < 11 ? "morning" : "time"));
     },
     redraw: view,
     stop() {},

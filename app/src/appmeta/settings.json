@@ -120,6 +120,78 @@
         }
       ]
     },
+    "outfit": {
+      "type": "enum",
+      "label": "Outfit",
+      "description": "Dress for it: Glim picks what goes with the work, the weather and the day.",
+      "default": "auto",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Dress for it"
+        },
+        {
+          "value": "none",
+          "label": "Nothing"
+        },
+        {
+          "value": "phones",
+          "label": "Headphones"
+        },
+        {
+          "value": "headset",
+          "label": "Headset"
+        },
+        {
+          "value": "glasses",
+          "label": "Glasses"
+        },
+        {
+          "value": "shades",
+          "label": "Sunglasses"
+        },
+        {
+          "value": "crown",
+          "label": "Crown"
+        },
+        {
+          "value": "wizard",
+          "label": "Wizard hat"
+        },
+        {
+          "value": "witch",
+          "label": "Witch hat"
+        },
+        {
+          "value": "chef",
+          "label": "Chef hat"
+        },
+        {
+          "value": "party",
+          "label": "Party hat"
+        },
+        {
+          "value": "santa",
+          "label": "Santa hat"
+        },
+        {
+          "value": "nightcap",
+          "label": "Nightcap"
+        },
+        {
+          "value": "scarf",
+          "label": "Scarf"
+        },
+        {
+          "value": "umbrella",
+          "label": "Umbrella"
+        },
+        {
+          "value": "band",
+          "label": "Sweatband"
+        }
+      ]
+    },
     "personality": {
       "type": "enum",
       "label": "Personality",
@@ -159,6 +231,12 @@
           "label": "Lively"
         }
       ]
+    },
+    "aware": {
+      "type": "boolean",
+      "label": "Speaks up by itself",
+      "description": "It says something when it gets hot, cold or late, at lunch, on special days or when its battery is low.",
+      "default": true
     },
     "clock": {
       "type": "boolean",

@@ -9,7 +9,7 @@ out letter by letter. It plays games with you, keeps you focused and looks after
 
 ## A local LLM, 100% on the device
 
-**The language model runs on the BUSY Bar itself.** All 132,097 weights of it. Every word is worked out by the chip inside the
+**The language model runs on the BUSY Bar itself.** All 137,729 weights of it. Every word is worked out by the chip inside the
 bar, not on a server and not on your computer.
 
 - **Works offline.** Unplug the internet and it still talks, plays, times your focus and tracks your habits.
@@ -33,6 +33,46 @@ While the front types, the back shows its mind at work: the words it is choosing
 <tr>
 <td width="50%" valign="top"><b>Write with me</b><br>It offers the next words, you choose. Together you write a line.<br><br><img src="pictures/write-with-me.gif" alt="Write with me"></td>
 <td width="50%" valign="top"><b>Mind meld</b><br>Can you guess the word it will say next?<br><br><img src="pictures/mind-meld.gif" alt="Mind meld"></td>
+</tr>
+</table>
+
+## It speaks up by itself
+
+Glim knows the hour, the weather and the day, and the LLM writes a line about it. You did not ask. It just noticed.
+
+<p align="center"><img src="pictures/llm-late-night.gif" width="720" alt="It is 23:53. Glim, in a nightcap, writes that it is late"></p>
+
+<table>
+<tr>
+<td width="50%" valign="top"><b>A hot day</b><br>30C in Bangkok. Sunglasses on.<br><br><img src="pictures/llm-hot-day.gif" alt="A hot day"></td>
+<td width="50%" valign="top"><b>Rain is coming</b><br>It takes an umbrella, and tells you why.<br><br><img src="pictures/llm-rain.gif" alt="Rain is coming"></td>
+</tr>
+</table>
+
+It also notices cold, snow, wind and storms, lunch, the end of the work day, the sunset, Mondays and Fridays, a low battery,
+Halloween, Christmas and New Year, and when nobody has touched it for hours. Each thing once a day, never while you
+are busy with it. One switch turns it off.
+
+## Ask it to write
+
+An excuse, a fortune, a commit message, a tiny story, a pep talk, a compliment, a roast, an icebreaker, or be your rubber duck.
+
+<table>
+<tr>
+<td width="50%" valign="top"><b>Write me a fortune</b><br>It dresses up for the job.<br><br><img src="pictures/llm-write-me.gif" alt="Write me a fortune"></td>
+<td width="50%" valign="top"><b>Write me a commit message</b><br>Remove the build. Nobody liked it.<br><br><img src="pictures/llm-commit-message.gif" alt="Write me a commit message"></td>
+</tr>
+</table>
+
+## Dressed for everything
+
+Headphones for focus, a headset for calls, glasses to write, a wizard hat to read your mind. 14 outfits, in every color and at
+every age. It picks what fits, or you do.
+
+<table>
+<tr>
+<td width="50%" valign="top"><b>Every feature has a look</b><br>It changes while you scroll the menu.<br><br><img src="pictures/dressed-for-it.gif" alt="Every feature has a look"></td>
+<td width="50%" valign="top"><b>The wardrobe</b><br>Turn the wheel to try things on.<br><br><img src="pictures/wardrobe.gif" alt="The wardrobe"></td>
 </tr>
 </table>
 
@@ -84,11 +124,12 @@ Seven things to play between meetings. All of them work offline.
 <td width="50%" valign="top"><b>Meeting cost</b><br>Watch what this meeting costs, live.<br><br><img src="pictures/meeting-cost.gif" alt="Meeting cost"></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><b>Sign</b><br>On a call, do not disturb, come say hi, or your own words.<br><br><img src="pictures/door-sign.gif" alt="Sign"></td>
+<td width="50%" valign="top"><b>Sign</b><br>Seven signs that fill the display, or your own words. Glim acts them out.<br><br><img src="pictures/door-sign.gif" alt="Sign"></td>
 <td width="50%" valign="top"><b>Breathe</b><br>Two minutes to calm down: calm, box or sleepy.<br><br><img src="pictures/breathe.gif" alt="Breathe"></td>
 </tr>
 <tr>
 <td width="50%" valign="top"><b>Timer</b><br>Timer, stopwatch and alarm. They go on whatever Glim does.<br><br><img src="pictures/timer.gif" alt="Timer"></td>
+<td width="50%" valign="top"><b>A sign that talks</b><br>Now and then the LLM writes a line on it, for whoever walks by.<br><br><img src="pictures/llm-sign.gif" alt="A sign that talks"></td>
 </tr>
 </table>
 
@@ -137,6 +178,7 @@ Start opens the menu.
 | Talk | |
 |---|---|
 | Ask me | Choose one of 48 topics, it writes an answer. The back display shows the words it chooses between |
+| Write me | An excuse, a fortune, a commit message, a tiny story, a pep talk, a compliment, a roast, an icebreaker, a rubber duck |
 | Write with me | It offers the next words, you choose them: a line you made together |
 | Mind meld | Guess which word it will say next |
 | Notebook | The lines you liked and the ones you wrote |
@@ -156,7 +198,7 @@ Start opens the menu.
 | Focus | A timer that learns your best hours, while small creatures evolve on the back display |
 | Timer | Timer, stopwatch and alarm. They go on whatever Glim does |
 | Breathe | Two minutes: calm, box or sleepy |
-| Sign | On a call, do not disturb, back soon, or your own words |
+| Sign | Seven that fill the display, or your own words. Glim acts it out, and now and then the LLM writes a line for whoever walks by |
 | Watch | Bitcoin, Ethereum, euro, pound or your own link. It learns what is normal and says when it is not |
 | Meeting cost | What this meeting costs, while it goes on |
 
@@ -173,8 +215,11 @@ Start opens the menu.
 | Glim | |
 |---|---|
 | Background | 16 of them, with a darker and a lighter version |
-| Set up | All 19 choices, and a tour |
+| Outfit | 14 to wear, or it dresses for the work, the weather and the day |
+| Set up | All 20 choices, and a tour |
 | Badges | 15 to earn |
+
+It speaks up by itself when it gets hot, cold, wet or late, at lunch, on special days, or when it was alone for long.
 
 It also hatches from an egg, grows up twice (16 new topics each time), learns tricks from treats, sleeps at night, and can
 remind you to drink, stretch, look up or walk.
@@ -202,12 +247,10 @@ several seconds. But BigInt multiplication is native code. So each column of a w
 slot for every row, and `sum += x[j] * column[j]` does a whole column in one step. Training limits the weights so that no
 slot can overflow into its neighbour. In the emulator, at bar speed, a word takes about 0.7 s. See `app/src/mind.js`.
 
-The model is a transformer with 132,097 weights: 2 layers, 4 heads, 64 dimensions, about 5 bits to a weight, 1,010 words.
+The model is a transformer with 137,729 weights: 2 layers, 4 heads, 64 dimensions, about 5 bits to a weight, 1,096 words.
 It learned from text made by a generator (`voice/corpus.py`) out of hand-written pieces (`voice/topics.py`). It is not a
-chatbot: it knows its 48 topics, nine things that happen (rain, a habit done, a
-decision) and nothing else. 48% of 400 sampled answers were not in its training text, mostly new
-combinations of what it knows. Of 16,800 lines, 0.1% had two words side by side
-that never stand together in the training text.
+chatbot: it knows its 48 topics, 35 moments and orders (rain, a late hour, a habit done, an excuse)
+and nothing else. 58% of 400 sampled answers were not in its training text, mostly new combinations of what it knows.
 
 Two things about the bar's engine worth knowing: `Math.random()` starts from the same seed at every launch, and
 `BigInt.asUintN` can return wrong bits.
@@ -220,7 +263,7 @@ Memory was the limit. A thousand words as separate strings, with a table to find
 as two texts they cost 10. The words are half of all weights and none is
 above 15, so two of their columns share one BigInt, 8 bits to a weight: 63 KiB less, for a sixth more time a word. With P =
 low + 256 high, low a + high b is ((256 a - b) low + b P) / 256, so a pair needs one mask, two multiplications and no
-unpacking, and the result is the same to the last bit. The app now peaks at about 405 to 420 of 512 KiB.
+unpacking, and the result is the same to the last bit. The app now peaks at about 435 to 446 of 512 KiB.
 
 The trick brain is a softmax over six tricks for each cue, trained by policy gradient on your treats.
 

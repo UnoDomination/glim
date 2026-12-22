@@ -5,6 +5,8 @@ from multiprocessing import Pool
 from pathlib import Path
 from PIL import Image
 from jelly import *
+import signs, wear
+WEARS = None                 # while clothes are drawn: which
 OUT = Path(__file__).parent.parent / "app/src/animations"; FPS = 25; CX = 36
 ease = lambda u: u * u * (3 - 2 * u)
 hop = lambda u: 4 * u * (1 - u)
@@ -14,21 +16,37 @@ class Shot:
     """One frame: body first at 8x, then the pixel-exact parts."""
     def __init__(s, pal, stage): s.p = PALETTES[pal]; s.k = STAGES[stage]; s.stage = stage; s.cv = blank(); s.top = []
     def glim(s, x=CX, y=0., sq=0., lean=0., wob=0., ph=0., glow=.6, bulb=.5, sway=1.0, hue=None, dim=1., scale=1., mood="open", look=0, up=0, mouth="smile", face_on=True, clip=99, ant=True, sh=True):
+        if WEARS:
+            ry = s.k["ry"] * (1 + sq) * scale; rx = s.k["rx"] * (1 - sq * .55) * scale; s.top.append(lambda im: wear.draw(im, WEARS, s.stage, x + lean, GROUND - y, rx, ry, look, s.u)); return s
         rx = s.k["rx"] * (1 - sq * .55) * scale; ry = s.k["ry"] * (1 + sq) * scale; by = GROUND - y
         if sh: shadow(s.cv, x, rx, y, s.p)
         if ant: antenna(s.cv, x + lean * 2, by - 1.76 * ry, s.k["ant"] * scale, sway + lean * 2.4, s.p, bulb)
         body(s.cv, [(x, by, rx, ry)], s.p, lean, wob, ph, glow, hue, dim)
         if face_on: s.top.append(lambda im: face(im, s.stage, x + lean, by, ry, s.p, mood, look, up, mouth, clip))
         return s
-    def add(s, name, x, y, a=1.): s.top.append(lambda im: sprite(im, name, x, y, a)); return s
+    def add(s, name, x, y, a=1.):
+        if WEARS: return s
+        s.top.append(lambda im: sprite(im, name, x, y, a)); return s
     def done(s):
         im = shrink(s.cv)
         for f in s.top: f(im)
         return to8(im)
 
+WORN = ("idle", "think", "talk", "happy", "left", "back", "eat", "no")
+def clothes(stage):
+    global WEARS
+    out = {}
+    for n in wear.NAMES:
+        WEARS = n; out.update({f"{n}_{k}": v for k, v in sections("aqua", stage).items()})
+    WEARS = None
+    return out
 def sections(pal, stage):
     k = STAGES[stage]; topy = GROUND - 1.8 * k["ry"]; R = k["rx"]; S = lambda: Shot(pal, stage); out = {}
-    def add(name, n, f): out[name] = [f(i / n, i).done() for i in range(n)]
+    def add(name, n, f):
+        if WEARS and name not in WORN and not (WEARS == "nightcap" and name == "sleep"): return
+        shots = []
+        for i in range(n): s = f(i / n, i); s.u = i / n; shots.append(s.done())
+        out[name] = shots
     def idle(u, i):
         look = 1 if 58 <= i < 74 else -1 if 82 <= i < 94 else 0
         return S().glim(sq=.035 * sin(u * 6 * pi), wob=.5, ph=u * 4 * pi, glow=.55 + .15 * sin(u * 4 * pi), bulb=.45 + .3 * sin(u * 4 * pi), sway=1 + .7 * sin(u * 4 * pi), look=look, mood="blink" if i in (28, 29, 30, 76, 77, 78, 106, 107) else "open")
@@ -266,16 +284,18 @@ def place(name, n=150):
 
 def pack(job):
     kind, *a = job; sys.path.insert(0, str(Path(os.environ["FIRMWARE"]) / "scripts")); from seq2anim import BSBAnimConverter
-    sec = (place if a[0] in PLACES else scene)(a[0]) if kind == "scene" else egg(a[0]) if kind == "egg" else sections(*a)
+    sec = (place if a[0] in PLACES else scene)(a[0]) if kind == "scene" else egg(a[0]) if kind == "egg" else {a[0]: signs.ground(a[0])} if kind == "sign" else {k: signs.actor(k, a[0]) for k in signs.SIGNS} if kind == "signer" else clothes(a[0]) if kind == "wear" else sections(*a)
     name = "_".join([kind] + a); OUT.mkdir(parents=True, exist_ok=True); frames = [f for s in sec.values() for f in s]; meta = []; at = 0
     for k, v in sec.items(): meta.append(dict(name=k, start=at, end=at + len(v) - 1)); at += len(v)
     with tempfile.TemporaryDirectory() as t:
         for i, f in enumerate(frames): Image.fromarray(f, "RGBA").save(f"{t}/{i}.png", compress_level=1)
-        Path(t, "meta.json").write_text(json.dumps(dict(fps=FPS, color_mode="rgb888" if kind == "scene" else "argb8888", sections=meta))); BSBAnimConverter().convert_dir(Path(t), OUT / f"{name}.anim")
+        Path(t, "meta.json").write_text(json.dumps(dict(fps=FPS, color_mode="rgb888" if kind in ("scene", "sign") else "argb8888", sections=meta))); BSBAnimConverter().convert_dir(Path(t), OUT / f"{name}.anim")
     if len(sys.argv) > 1: np.savez_compressed(f"{sys.argv[1]}/{name}.npz", **{k: np.stack(v) for k, v in sec.items()})
     return name, len(frames), (OUT / f"{name}.anim").stat().st_size, {k: len(v) for k, v in sec.items()}
 if __name__ == "__main__":
-    only = os.environ.get("ONLY"); jobs = [("scene", s) for s in list(SKY) + PLACES] + [("egg", p) for p in PALETTES] + [("glim", p, s) for p in PALETTES for s in STAGES]
+    only = os.environ.get("ONLY"); jobs = [("scene", s) for s in list(SKY) + PLACES] + [("egg", p) for p in PALETTES] + [("glim", p, s) for p in PALETTES for s in STAGES] + [("sign", s) for s in signs.SIGNS] + [("signer", p) for p in PALETTES] + [("wear", s) for s in STAGES]
     jobs = [j for j in jobs if not only or only in "_".join(j)]
+    for s in signs.SIGNS:
+        if signs.SIGNS[s][3]: Image.fromarray(signs.letters(s)).save(OUT.parent / f"images/word_{s}.png", optimize=True)
     with Pool(8) as pool:
         for r in pool.imap_unordered(pack, jobs): print(r[0], r[1], "frames", r[2], "bytes", flush=True)

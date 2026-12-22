@@ -7,6 +7,7 @@ The model learns to continue from those two.
 """
 import random, re
 from topics import T
+from moments import NOTICE, SIGNS, WRITE
 
 S = dict(
  food="waffle pickle noodle cookie crumb muffin pancake dumpling taco banana berry pretzel potato biscuit".split(),
@@ -163,22 +164,20 @@ EVENTS = dict(
  yes=["yes . the {thing} agrees .","yes . go before you think again .","do it . small and now .","yes ! i asked the {pal} too .","a big yes . start with one step .","yes . you knew that already ."],
  nope=["no . not today .","no . your {tool} said no too .","skip it . rest is a plan .","no . and that is okay .","not yet . ask me again tomorrow .","no . eat {meal} and wait ."],
  done=["you did it ! one more small vote for you .","done . i am {feel} about it .","that counts . it all counts .","look at you . {adj} and done .","one less thing . one more win .","you kept the promise . the {pal} saw it ."],
- wet=["rain is coming . take the umbrella .","the sky is doing its dishes . bring a coat .","wet day . keep the {thing} dry .","umbrella first . then the door .","rain today . soup tonight ."],
- cold=["it is cold . wear the warm coat .","cold out there . put a hat on your {adj} head .","bring a coat . i will keep the {place} warm .","it is so cold my glow went stiff .","cold day . warm {meal} ."],
- hot=["it is hot . take water with you .","hot day . walk on the side with no sun .","so hot i am half soup .","drink water first . then go .","hot out there . find a tree and stay ."],
- clear=["good sky today . go and use it .","nothing falls from the sky today . i checked .","nice out there . take a slow walk .","clear day . no coat and no excuse ."],
  soon=["almost there . i am counting too .","it is close now . i can not sit still .","a few more sleeps . maybe pack a snack .","soon ! i told the {pal} already .","it is coming . enjoy the waiting part ."],
  lost=["i lost . i let you . i did not let you .","you win . i will be in the {place} .","good game . again ?","you read my mind . it was small ."],
 )
+EVENTS.update(NOTICE); EVENTS.update(SIGNS); EVENTS.update(WRITE)
+PLAIN = set(SIGNS) | set(WRITE)   # these end where they end: no closing words after a commit message
 def event(r, c=None, p=None):
     p = p or r.choice(list(PERSONAS)); c = c or r.choice(list(EVENTS)); w = fill(r.choice(EVENTS[c]), r)
-    if r.random() < .35: w += " " + fill(r.choice(CLOSE[p]), r)
+    if c not in PLAIN and r.random() < .30: w += " " + fill(r.choice(CLOSE[p]), r)
     a = w.split()
-    if r.random() < .5: a = cross(r, a, [fill(x, r).split() for x in EVENTS[c]])
+    if c not in PLAIN - {"fortune", "excuse"} and r.random() < .6: a = cross(r, a, [fill(x, r).split() for x in EVENTS[c]])
     return [f"<{p}>", f"<{c}>"] + a
 
 def brain(r):
-    x = r.random(); return adult(r) if x < .22 else event(r) if x < .34 else answer(r)
+    x = r.random(); return adult(r) if x < .16 else event(r) if x < .56 else answer(r)
 
 def vocab(kind="brain"):
     r = random.Random(1); seen = {}

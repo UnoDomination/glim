@@ -1,7 +1,8 @@
 // The two things that use Wi-Fi, both off until you fill in the app's settings: the reminder to leave with the right
 // things, and the watch on a number.
+import { weather } from "./moments.js";
 const URL_CITY = "https://geocoding-api.open-meteo.com/v1/search?count=1&name=";
-const URL_SKY = "https://api.open-meteo.com/v1/forecast?current=temperature_2m&hourly=precipitation_probability,temperature_2m&forecast_hours=12&timezone=auto";
+const URL_SKY = "https://api.open-meteo.com/v1/forecast?current=temperature_2m,weather_code,wind_speed_10m&daily=sunset&forecast_days=2&hourly=precipitation_probability,temperature_2m&forecast_hours=12&timezone=auto";
 
 export async function json(url) {
   const r = await fetch(url);
@@ -52,7 +53,7 @@ export function createDoor(g) {
       const w = await json(`${URL_SKY}&latitude=${place.latitude}&longitude=${place.longitude}`);
       const rain = w.hourly.precipitation_probability;
       const heat = w.hourly.temperature_2m;
-      sky = { rain, now: Math.round(w.current.temperature_2m), wet: Math.max.apply(null, rain), low: Math.round(Math.min.apply(null, heat)), high: Math.round(Math.max.apply(null, heat)), from: +w.hourly.time[0].slice(11, 13) };
+      sky = { rain, now: Math.round(w.current.temperature_2m), wet: Math.max.apply(null, rain), low: Math.round(Math.min.apply(null, heat)), high: Math.round(Math.max.apply(null, heat)), from: +w.hourly.time[0].slice(11, 13), code: w.current.weather_code, wind: Math.round(w.current.wind_speed_10m), down: +w.daily.sunset[0].slice(11, 13) * 60 + +w.daily.sunset[0].slice(14, 16) };
       problem = "";
       console.log(`weather: ${sky.now} C, rain ${sky.wet}%`);
     } catch (e) {
@@ -120,7 +121,7 @@ export function createDoor(g) {
       if (g.settings.city && !sky && !problem && m < leave) return;
       pet.nudged = today;
       g.save();
-      return [m < leave ? `Go in ${leave - m}` : "Go now!", bring()];
+      return [m < leave ? `Go in ${leave - m}` : "Go now!", bring(), (weather(sky) || ["walk"])[0]];
     },
   };
 }
@@ -176,7 +177,7 @@ export function createWatch(g) {
       const was = odd;
       odd = o.n >= 8 && Math.abs(v - o.mean) > reach();
       if (odd && !was) {
-        news = [`${name} odd!`, `${short(v)} not ${short(o.mean)}`];
+        news = [`${name} odd!`, `${short(v)} not ${short(o.mean)}`, "odd"];
         console.log(`odd: ${name} is ${short(v)}, normal is ${short(o.mean)}`);
       }
       if (!odd) learn(v);
